@@ -1,3 +1,0 @@
-These ultrasound images of the liver reveal multiple, focal, echogenic mass lesions throughout the liver. The liver shows a nodular appearance. Such mass lesions may be due to hepatocellular carcinoma, Gastrointestinal malignancies or renal carcinoma. The more echogenic the masses, the masses are likely to be more vascular in nature. There is also associated pleural effusion and ascites.
-
-Images taken using a Toshiba Xario machine. Images courtesy of Dr. Gunjan Puri, Surat, India.

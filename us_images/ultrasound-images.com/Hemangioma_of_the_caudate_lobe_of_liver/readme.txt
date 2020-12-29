@@ -1,1 +1,0 @@
-This middle aged lady has a large echogenic mass in the caudate lobe of liver (see ultrasound and color Doppler images above). Color Doppler images show poor flow despite the fact that this is a tumor of vascular origin.
