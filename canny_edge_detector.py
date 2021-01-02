@@ -20,13 +20,16 @@ class cannyEdgeDetector:
         self.highThreshold = highthreshold
         return
 
+
+    # blur the image to smooth and remove the noise
     def gaussian_kernel(self, size, sigma=1):
         size = int(size) // 2
         x, y = np.mgrid[-size:size+1, -size:size+1]
         normal = 1 / (2.0 * np.pi * sigma**2)
-        g =  np.exp(-((x**2 + y**2) / (2.0*sigma**2))) * normal
+        g = np.exp(-((x**2 + y**2) / (2.0*sigma**2))) * normal
         return g
 
+    # find the intensity gradients of the image
     def sobel_filters(self, img):
         Kx = np.array([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], np.float32)
         Ky = np.array([[1, 2, 1], [0, 0, 0], [-1, -2, -1]], np.float32)
@@ -39,6 +42,7 @@ class cannyEdgeDetector:
         theta = np.arctan2(Iy, Ix)
         return (G, theta)
 
+    # get rid of spurious response to edge detection
     def non_max_suppression(self, img, D):
         M, N = img.shape
         Z = np.zeros((M,N), dtype=np.int32)
@@ -80,6 +84,7 @@ class cannyEdgeDetector:
 
         return Z
 
+    # determine potential edges
     def threshold(self, img):
 
         highThreshold = img.max() * self.highThreshold;
@@ -101,6 +106,7 @@ class cannyEdgeDetector:
 
         return (res)
 
+    # Finalize the detection of edges by suppressing all the other edges that are weak and not connected to strong edges
     def hysteresis(self, img):
 
         M, N = img.shape
@@ -122,6 +128,7 @@ class cannyEdgeDetector:
 
         return img
 
+    # carries out the above functions
     def detect(self):
         imgs_final = []
         for i, img in enumerate(self.imgs):
