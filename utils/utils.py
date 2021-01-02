@@ -1,9 +1,6 @@
-import numpy as np
-import skimage
-import matplotlib.pyplot as plt
 import matplotlib.image as mpimg
+import matplotlib.pyplot as plt
 import os
-import scipy.misc as sm
 
 
 # converts the rgb image to a greyscale image,
@@ -17,18 +14,18 @@ def rgb2gray(rgb):
 # collects the images from the specified location,
 # converts them to greyscale using the function rgb2gray
 # and returns
-def load_data(dir_name='faces_imgs'):
-    imgs = []
+def load_data(dir_name='face_images'):
+    images = []
     for filename in os.listdir(dir_name):
         if os.path.isfile(dir_name + '/' + filename):
-            img = mpimg.imread(dir_name + '/' + filename)
-            img = rgb2gray(img)
-            imgs.append(img)
-    return imgs
+            image = mpimg.imread(dir_name + '/' + filename)
+            image = rgb2gray(image)
+            images.append(image)
+    return images
 
 
 # display the image in it's current state
-def visualize(images, image_format=None, gray=False):
+def visualize(images, image_format=None):
     plt.figure(figsize=(20, 40))
     for i, img in enumerate(images):
         if img.shape[0] == 3:

@@ -1,13 +1,15 @@
+import numpy as np
 from scipy import ndimage
 from scipy.ndimage.filters import convolve
-from scipy import misc
-import numpy as np
 
 
 class CannyEdgeDetector:
-    def __init__(self, imgs, sigma=1, kernel_size=5, weak_pixel=75, strong_pixel=255, lowthreshold=0.05, highthreshold=0.15):
-        self.imgs = imgs
-        self.imgs_final = []
+    def __init__(
+            self, images, sigma=1, kernel_size=5,
+            weak_pixel=75, strong_pixel=255,
+            low_threshold=0.05, high_threshold=0.15):
+        self.images = images
+        self.final_images = []
         self.img_smoothed = None
         self.gradientMat = None
         self.thetaMat = None
@@ -17,8 +19,8 @@ class CannyEdgeDetector:
         self.strong_pixel = strong_pixel
         self.sigma = sigma
         self.kernel_size = kernel_size
-        self.lowThreshold = lowthreshold
-        self.highThreshold = highthreshold
+        self.lowThreshold = low_threshold
+        self.highThreshold = high_threshold
         return
 
     # blur the image to smooth and remove the noise
@@ -131,12 +133,12 @@ class CannyEdgeDetector:
 
     # carries out the above functions
     def detect(self):
-        for i, img in enumerate(self.imgs):
+        for i, img in enumerate(self.images):
             self.img_smoothed = convolve(img, self.gaussian_kernel(self.kernel_size, self.sigma))
             self.gradientMat, self.thetaMat = self.sobel_filters(self.img_smoothed)
             self.nonMaxImg = self.non_max_suppression(self.gradientMat, self.thetaMat)
             self.thresholdImg = self.threshold(self.nonMaxImg)
             img_final = self.hysteresis(self.thresholdImg)
-            self.imgs_final.append(img_final)
+            self.final_images.append(img_final)
 
-        return self.imgs_final
+        return self.final_images
